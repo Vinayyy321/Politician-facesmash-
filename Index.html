@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Politician FaceMash</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background: #f0f0f0; }
+        h1 { color: #333; }
+        .container { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+        .card { background: #fff; padding: 10px; border: 1px solid #ccc; cursor: pointer; }
+        .card img { width: 200px; height: auto; }
+        .votes { margin-top: 20px; }
+    </style>
+</head>
+<body><h1>🗳️ Politician FaceMash</h1>
+
+<div class="container">
+    <div class="card" id="leftCard" onclick="vote('left')">
+        <img id="leftImg" src="" alt="Left Politician">
+    </div>
+    <div class="card" id="rightCard" onclick="vote('right')">
+        <img id="rightImg" src="" alt="Right Politician">
+    </div>
+</div>
+
+<div class="votes" id="voteMessage">Click on a politician to vote!</div>
+
+<script>
+    const politicians = [
+        { name: "Politician 1", img: "https://upload.wikimedia.org/wikipedia/commons/3/34/Narendra_Modi_2021.jpg", votes: 0 },
+        { name: "Politician 2", img: "https://upload.wikimedia.org/wikipedia/commons/1/14/Rahul_Gandhi_2021.jpg", votes: 0 },
+        { name: "Politician 3", img: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Yogi_Adityanath_2014.jpg", votes: 0 },
+        { name: "Politician 4", img: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Amit_Shah_2020.jpg", votes: 0 }
+    ];
+
+    let leftIndex, rightIndex;
+
+    function getRandomIndexes() {
+        do {
+            leftIndex = Math.floor(Math.random() * politicians.length);
+            rightIndex = Math.floor(Math.random() * politicians.length);
+        } while (leftIndex === rightIndex);
+    }
+
+    function loadPoliticians() {
+        getRandomIndexes();
+        document.getElementById('leftImg').src = politicians[leftIndex].img;
+        document.getElementById('rightImg').src = politicians[rightIndex].img;
+    }
+
+    function vote(side) {
+        if (side === 'left') {
+            politicians[leftIndex].votes++;
+            document.getElementById('voteMessage').innerText = `You voted for ${politicians[leftIndex].name}! Total Votes: ${politicians[leftIndex].votes}`;
+        } else {
+            politicians[rightIndex].votes++;
+            document.getElementById('voteMessage').innerText = `You voted for ${politicians[rightIndex].name}! Total Votes: ${politicians[rightIndex].votes}`;
+        }
+        loadPoliticians();
+    }
+
+    loadPoliticians();
+</script>
+
+</body>
+</html>
